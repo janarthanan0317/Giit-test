@@ -77,3 +77,21 @@ if (require.main === module) {
 }
 
 module.exports = { app, formatGreeting, formatGreetingForAudit };
+
+// This is a placeholder comment for code-quality testing 
+
+onst express = require('express');
+const _ = require('lodash');
+
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) => {
+  // Use lodash to demonstrate it is loaded and used
+  const message = _.join(['Hello', 'Container', 'Scanner'], ' ');
+  res.send(`${message}\nThis application contains deliberately outdated dependencies for security scanner validation.`);
+});
+
+app.listen(port, () => {
+  console.log(`Vulnerability test app listening at http://localhost:${port}`);
+});
