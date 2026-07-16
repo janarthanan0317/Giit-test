@@ -1,12 +1,30 @@
 {
-  "name": "git-test",
+  "name": "tigergate-express-scanner-demo",
   "version": "1.0.0",
+  "private": true,
+  "description": "Defensive-only Express fixture for validating application security scanner integrations.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "node --test",
+    "sbom:cyclonedx": "npx @cyclonedx/cyclonedx-npm --output-file sbom.cdx.json"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "keywords": [
+    "security-testing",
+    "sast",
+    "sca",
+    "sbom",
+    "tigergate"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "1.19.0"
+  }
 }
